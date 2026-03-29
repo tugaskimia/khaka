@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chem Control: Daily Reaction System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Outfit', sans-serif; background-color: #FDFBF7; color: #3E2723; }
+        
+        /* Palet Warna Coklat Susu Masculin */
+        :root {
+            --milk-choco: #8D6E63;
+            --dark-choco: #5D4037;
+            --cream: #F5F5F0;
+            --accent: #D7CCC8;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #EFEBE9;
+            box-shadow: 0 4px 20px rgba(93, 64, 55, 0.05);
+            border-radius: 16px;
+            transition: transform 0.3s ease;
+        }
+        .glass-card:hover { transform: translateY(-3px); }
+
+        .btn-choco {
+            background-color: var(--dark-choco);
+            color: white;
+            transition: all 0.2s;
+        }
+        .btn-choco:hover { background-color: var(--milk-choco); transform: translateY(-1px); }
+
+        .btn-outline {
+            border: 2px solid var(--milk-choco);
+            color: var(--dark-choco);
+            background: transparent;
+            transition: all 0.2s;
+        }
+        .btn-outline:hover { background-color: var(--milk-choco); color: white; }
+
+        /* Progress Bar Custom */
+        .progress-bg { background-color: #EFEBE9; }
+        .progress-fill { background-color: var(--milk-choco); }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #FDFBF7; }
+        ::-webkit-scrollbar-thumb { background: #D7CCC8; border-radius: 10px; }
+
+        /* Animasi Halus */
+        .fade-in { animation: fadeIn 0.6s ease forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="py-4 px-4 sticky top-0 z-50 bg-[#FDFBF7]/90 backdrop-blur-sm border-b border-[#EFEBE9]">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-[#5D4037] rounded-lg flex items-center justify-center text-white font-bold text-sm">CC</div>
+                <span class="font-bold text-lg text-[#5D4037]">Chem Control</span>
+            </div>
+            <nav class="hidden md:flex gap-6 text-sm font-medium text-[#8D6E63]">
+                <a href="#materi" class="hover:text-[#5D4037]">Materi</a>
+                <a href="#simulasi" class="hover:text-[#5D4037]">Simulasi</a>
+                <a href="#praktis" class="hover:text-[#5D4037]">Life Hacks</a>
+                <a href="#kuis" class="hover:text-[#5D4037]">Quiz</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-8">
+
+        <!-- Hero -->
+        <section class="text-center mb-12 pt-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-[#3E2723] mb-3">Daily Reaction System</h1>
+            <p class="text-[#8D6E63] max-w-lg mx-auto">Pahami reaksi asam basa bukan hanya di laboratorium, tapi di dapur, kamar mandi, dan kehidupan sehari-harimu.</p>
+        </section>
+
+        <!-- MATERI DASAR -->
+        <section id="materi" class="mb-12 fade-in">
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Definisi Asam -->
+                <div class="glass-card p-6 border-l-4 border-red-400">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-2xl">🧪</span>
+                        <h3 class="font-bold text-lg text-[#5D4037]">Asam (Acid)</h3>
+                    </div>
+                    <p class="text-sm text-gray-700 mb-2">Zat yang melepaskan ion <strong>H⁺</strong> di air. Ciri: Rasanya masam, pH < 7.</p>
+                    <div class="bg-red-50 p-2 rounded-lg text-xs text-red-800">
+                        <strong>Contoh Sehari-hari:</strong> Air lemon, cuka, aspirin, asam lambung (HCl).
+                    </div>
+                </div>
+                <!-- Definisi Basa -->
+                <div class="glass-card p-6 border-l-4 border-blue-400">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-2xl">🧴</span>
+                        <h3 class="font-bold text-lg text-[#5D4037]">Basa (Base)</h3>
+                    </div>
+                    <p class="text-sm text-gray-700 mb-2">Zat yang melepaskan ion <strong>OH⁻</strong> di air. Ciri: Terasa licin/kesat, pH > 7.</p>
+                    <div class="bg-blue-50 p-2 rounded-lg text-xs text-blue-800">
+                        <strong>Contoh Sehari-hari:</strong> Sabun mandi, soda kue, obat maag, kapur sirih.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SIMULASI UTAMA -->
+        <section id="simulasi" class="mb-12 fade-in" style="animation-delay: 0.1s;">
+            <div class="glass-card p-6 md:p-8">
+                <div class="flex flex-col md:flex-row gap-8 items-center">
+                    <!-- Visual Beaker -->
+                    <div class="flex-1 flex flex-col items-center">
+                        <div class="relative w-40 h-56 bg-[#EFEBE9] border-2 border-[#D7CCC8] rounded-b-xl overflow-hidden flex items-end justify-center">
+                            <div id="liquid-display" class="w-full h-1/2 transition-all duration-500 bg-[#10B981] opacity-70"></div>
+                            <div class="absolute top-2 right-2 bg-white/80 px-2 py-1 rounded text-xs font-bold text-[#5D4037]">
+                                pH: <span id="ph-val">7.0</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 text-center">
+                            <span class="block text-xs text-gray-500">STATUS:</span>
+                            <h3 id="status-text" class="font-bold text-xl text-[#059669]">NETRAL</h3>
+                        </div>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="flex-1 w-full space-y-4">
+                        <h3 class="font-bold text-[#5D4037] mb-2">Control Panel:</h3>
+                        <p class="text-xs text-gray-500 mb-4">Tambahkan zat untuk melihat perubahan pH larutan.</p>
+                        
+                        <div class="space-y-3">
+                            <button onclick="addAcid()" class="w-full py-3 rounded-lg btn-outline font-semibold text-sm flex items-center justify-center gap-2">
+                                🍋 Tambah Asam (Air Lemon)
+                            </button>
+                            <button onclick="addBase()" class="w-full py-3 rounded-lg btn-outline font-semibold text-sm flex items-center justify-center gap-2">
+                                🧼 Tambah Basa (Sabun)
+                            </button>
+                        </div>
+
+                        <div class="pt-4 border-t border-dashed mt-4">
+                            <p class="text-xs text-gray-600" id="reaction-info">
+                                <strong>Info:</strong> Larutan netral. Kondisi aman.
+                            </p>
+                        </div>
+                        
+                        <button onclick="resetSim()" class="text-xs text-[#8D6E63] hover:underline mt-2">Reset Larutan</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FITUR PRAKTIS (LIFE HACKS) -->
+        <section id="praktis" class="mb-12 fade-in" style="animation-delay: 0.2s;">
+            <h2 class="text-2xl font-bold text-[#5D4037] mb-6">Fitur Praktis: Kehidupan Sehari-hari</h2>
+            
+            <!-- Tabs -->
+            <div class="flex gap-2 mb-6 overflow-x-auto pb-2">
+                <button onclick="switchHack('maag')" id="tab-maag" class="px-4 py-2 text-sm font-semibold rounded-full bg-[#5D4037] text-white transition-colors">Obat Maag</button>
+                <button onclick="switchHack('luka')" id="tab-luka" class="px-4 py-2 text-sm font-semibold rounded-full bg-white text-[#5D4037] border border-[#D7CCC8] transition-colors">Luka & Antiseptik</button>
+                <button onclick="switchHack('mata')" id="tab-mata" class="px-4 py-2 text-sm font-semibold rounded-full bg-white text-[#5D4037] border border-[#D7CCC8] transition-colors">Mata Kena Sabun</button>
+            </div>
+
+            <!-- Content Box -->
+            <div id="hack-content" class="glass-card p-6">
+                <!-- Default Content -->
+                <div id="content-maag">
+                    <div class="flex items-start gap-4">
+                        <span class="text-3xl">💊</span>
+                        <div>
+                            <h3 class="font-bold text-lg text-[#5D4037]">Netralisasi Asam Lambung (Maag)</h3>
+                            <p class="text-sm text-gray-600 mt-2">Asam lambung (HCl) bersifat asam kuat. Saat produksinya berlebihan, kita merasa mulas (pH lambung turun drastis).</p>
+                            <div class="mt-3 p-3 bg-[#EFEBE9] rounded-lg text-sm">
+                                <strong>Konsep Kimia:</strong> Obat maag mengandung <strong>Basa Lemah</strong> seperti Mg(OH)₂ atau Al(OH)₃.
+                                <div class="bg-white p-2 rounded mt-2 font-mono text-xs text-center">
+                                    HCl (Asam) + Mg(OH)₂ (Basa) → MgCl₂ + H₂O (Netral)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="content-luka" class="hidden">
+                    <div class="flex items-start gap-4">
+                        <span class="text-3xl">🩹</span>
+                        <div>
+                            <h3 class="font-bold text-lg text-[#5D4037]">Luka Tertusuk Pagar/Benda Tumpul</h3>
+                            <p class="text-sm text-gray-600 mt-2">Luka terbuka rentan infeksi bakteri. Kulit memiliki pH asam (5.5) sebagai pertahanan alami.</p>
+                            <div class="mt-3 p-3 bg-[#EFEBE9] rounded-lg text-sm">
+                                <strong>Tips:</strong> Siram dengan air bersih (netral). Hindari alkohol atau air kapur (basa) berlebihan di luka terbuka karena bisa merusak jaringan baru.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="content-mata" class="hidden">
+                    <div class="flex items-start gap-4">
+                        <span class="text-3xl">👁️</span>
+                        <div>
+                            <h3 class="font-bold text-lg text-[#5D4037]">Mata Kena Sabun</h3>
+                            <p class="text-sm text-gray-600 mt-2">Sabun adalah basa (pH 9-10). Mata memiliki pH netral mendekati 7. Kontak dengan sabun menyebabkan reaksi eksotermik dan iritasi.</p>
+                            <div class="mt-3 p-3 bg-[#EFEBE9] rounded-lg text-sm">
+                                <strong>Solusi Kimia:</strong> Siram mata dengan air mengalir (netral) untuk mengencerkan dan menetralkan basa. Jangan digosok!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KALKULATOR -->
+        <section class="mb-12 fade-in" style="animation-delay: 0.3s;">
+            <div class="glass-card p-6">
+                <h3 class="font-bold text-lg text-[#5D4037] mb-4">Kalkulator pH Cepat</h3>
+                <div class="grid md:grid-cols-2 gap-4 items-end">
+                    <div>
+                        <label class="text-xs text-gray-500 font-semibold">Konsentrasi Ion H⁺ (mol/L)</label>
+                        <input type="number" id="calc-input" placeholder="Contoh: 0.01" class="mt-1 w-full p-3 border border-[#D7CCC8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8D6E63] text-sm">
+                    </div>
+                    <button onclick="calcPH()" class="btn-choco py-3 rounded-lg font-semibold text-sm">HITUNG pH</button>
+                </div>
+                <div class="mt-4 p-4 bg-[#EFEBE9] rounded-lg text-center">
+                    <span class="text-xs text-gray-500">Hasil:</span>
+                    <div id="calc-result" class="text-2xl font-bold text-[#5D4037] mt-1">-</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KUIS -->
+        <section id="kuis" class="mb-12 fade-in" style="animation-delay: 0.4s;">
+            <div class="glass-card p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-lg text-[#5D4037]">Uji Pemahaman</h3>
+                    <span class="text-xs font-bold text-gray-500">Soal <span id="q-num">1</span>/3</span>
+                </div>
+                <div class="w-full progress-bg rounded-full h-1 mb-6">
+                    <div id="q-progress" class="progress-fill h-1 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+
+                <div id="q-container">
+                    <h4 id="q-text" class="font-semibold text-[#3E2723] mb-4">Loading...</h4>
+                    <div id="q-opts" class="space-y-2"></div>
+                </div>
+                <div id="q-result" class="hidden text-center py-8">
+                    <h3 class="text-xl font-bold text-[#5D4037]">Skor Kamu: <span id="score-final" class="text-[#8D6E63]">0</span>/3</h3>
+                    <button onclick="resetQuiz()" class="text-sm text-[#8D6E63] font-semibold hover:underline mt-4">Ulangi Quiz</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 text-center border-t border-[#EFEBE9] bg-white">
+        <h3 class="font-bold text-lg text-[#3E2723]">KHALIFA AZZAM ASSYDICKY</h3>
+        <p class="text-sm text-[#8D6E63] font-medium">XI-5 / 23</p>
+        <p class="text-xs text-gray-400 mt-4">Chem Control System 2025</p>
+    </footer>
+
+    <script>
+        // ============ SIMULASI LOGIC ============
+        let currentPH = 7.0;
+
+        function updateVisual() {
+            const liquid = document.getElementById('liquid-display');
+            const phText = document.getElementById('ph-val');
+            const statusText = document.getElementById('status-text');
+            const infoText = document.getElementById('reaction-info');
+
+            phText.innerText = currentPH.toFixed(1);
+
+            if (currentPH < 6.5) {
+                // Asam
+                liquid.style.backgroundColor = "#EF4444"; // Merah
+                statusText.innerText = "ASAM";
+                statusText.style.color = "#DC2626";
+                infoText.innerHTML = "<strong>Reaksi:</strong> Keasaman tinggi. Larutan bersifat korosif/mengiritasi.";
+            } else if (currentPH > 7.5) {
+                // Basa
+                liquid.style.backgroundColor = "#3B82F6"; // Biru
+                statusText.innerText = "BASA";
+                statusText.style.color = "#2563EB";
+                infoText.innerHTML = "<strong>Reaksi:</strong> Kebasaan tinggi. Terasa licin/kasar di kulit.";
+            } else {
+                // Netral
+                liquid.style.backgroundColor = "#10B981"; // Hijau
+                statusText.innerText = "NETRAL";
+                statusText.style.color = "#059669";
+                infoText.innerHTML = "<strong>Info:</strong> Larutan seimbang. Kondisi ideal untuk kehidupan.";
+            }
+        }
+
+        function addAcid() {
+            if (currentPH > 1) {
+                currentPH -= 1.0;
+                updateVisual();
+            }
+        }
+
+        function addBase() {
+            if (currentPH < 13) {
+                currentPH += 1.0;
+                updateVisual();
+            }
+        }
+
+        function resetSim() {
+            currentPH = 7.0;
+            updateVisual();
+        }
+
+        // ============ LIFE HACKS TAB ============
+        function switchHack(tab) {
+            // Reset all
+            document.getElementById('content-maag').classList.add('hidden');
+            document.getElementById('content-luka').classList.add('hidden');
+            document.getElementById('content-mata').classList.add('hidden');
+            
+            document.getElementById('tab-maag').className = "px-4 py-2 text-sm font-semibold rounded-full bg-white text-[#5D4037] border border-[#D7CCC8] transition-colors";
+            document.getElementById('tab-luka').className = "px-4 py-2 text-sm font-semibold rounded-full bg-white text-[#5D4037] border border-[#D7CCC8] transition-colors";
+            document.getElementById('tab-mata').className = "px-4 py-2 text-sm font-semibold rounded-full bg-white text-[#5D4037] border border-[#D7CCC8] transition-colors";
+
+            // Activate selected
+            document.getElementById('content-' + tab).classList.remove('hidden');
+            document.getElementById('tab-' + tab).className = "px-4 py-2 text-sm font-semibold rounded-full bg-[#5D4037] text-white transition-colors";
+        }
+
+        // ============ CALCULATOR ============
+        function calcPH() {
+            const val = parseFloat(document.getElementById('calc-input').value);
+            if (isNaN(val) || val <= 0) {
+                document.getElementById('calc-result').innerText = "Input tidak valid";
+                return;
+            }
+            let pH = -Math.log10(val);
+            pH = Math.max(0, Math.min(14, pH));
+            document.getElementById('calc-result').innerText = pH.toFixed(2);
+        }
+
+        // ============ QUIZ ============
+        const qData = [
+            { q: "Jika sabun (basa) kena mata, sebaiknya dibersihkan dengan?", o: ["Cuka", "Air mengalir", "Air kapur"], a: 1 },
+            { q: "Obat maag seperti Mylanta mengandung basa. Fungsinya?", o: ["Menambah asam lambung", "Menetralkan asam lambung", "Menghentikan produksi HCl"], a: 1 },
+            { q: "Air hujan normal memiliki pH sekitar 5.6. Ini berarti air hujan bersifat?", o: ["Netral", "Sedikit Asam", "Sangat Basa"], a: 1 }
+        ];
+        let qIdx = 0, qScore = 0;
+
+        function loadQ() {
+            document.getElementById('q-progress').style.width = `${(qIdx/3)*100}%`;
+            document.getElementById('q-num').innerText = qIdx + 1;
+            const q = qData[qIdx];
+            document.getElementById('q-text').innerText = q.q;
+            
+            let html = "";
+            q.o.forEach((opt, i) => {
+                html += `<div onclick="checkQ(${i})" class="p-3 border border-[#D7CCC8] rounded-lg hover:bg-[#EFEBE9] cursor-pointer text-sm">${opt}</div>`;
+            });
+            document.getElementById('q-opts').innerHTML = html;
+        }
+
+        function checkQ(idx) {
+            const q = qData[qIdx];
+            const opts = document.querySelectorAll('#q-opts div');
+            
+            opts.forEach((el, i) => {
+                el.style.pointerEvents = 'none';
+                if(i === q.a) {
+                    el.classList.remove('border-[#D7CCC8]');
+                    el.classList.add('border-green-500', 'bg-green-50');
+                }
+                if(i === idx && idx !== q.a) {
+                    el.classList.remove('border-[#D7CCC8]');
+                    el.classList.add('border-red-400', 'bg-red-50');
+                }
+            });
+
+            if(idx === q.a) qScore++;
+
+            setTimeout(() => {
+                qIdx++;
+                if(qIdx < 3) loadQ();
+                else {
+                    document.getElementById('q-container').classList.add('hidden');
+                    document.getElementById('q-result').classList.remove('hidden');
+                    document.getElementById('q-progress').style.width = '100%';
+                    document.getElementById('score-final').innerText = qScore;
+                }
+            }, 1200);
+        }
+
+        function resetQuiz() {
+            qIdx = 0; qScore = 0;
+            document.getElementById('q-container').classList.remove('hidden');
+            document.getElementById('q-result').classList.add('hidden');
+            loadQ();
+        }
+
+        // Init
+        window.onload = () => {
+            updateVisual();
+            loadQ();
+        };
+    </script>
+</body>
+                  </html>
